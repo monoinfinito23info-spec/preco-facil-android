@@ -1,0 +1,47 @@
+﻿name: Gerar APK Preco Facil
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build_android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Gerar estrutura Android padrao se faltar
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android --org com.monoinfinito --project-name preco_facil_android
+          fi
+
+      - name: Instalar dependencias e verificar codigo
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+
+      - name: Compilar APK Release
+        run: flutter build apk --release
+
+      - name: Publicar APK para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrecoFacil-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30

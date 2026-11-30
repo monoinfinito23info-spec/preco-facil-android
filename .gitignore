@@ -1,0 +1,5 @@
+﻿.dart_tool/
+.packages
+build/
+.dados_preco_facil/
+*.log
