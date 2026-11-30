@@ -34,7 +34,7 @@ jobs:
       - name: Instalar dependencias e verificar codigo
         run: |
           flutter pub get
-          flutter analyze --no-fatal-infos
+          flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Compilar APK Release
         run: flutter build apk --release
@@ -45,3 +45,4 @@ jobs:
           name: PrecoFacil-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+

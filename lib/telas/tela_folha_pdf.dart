@@ -3,7 +3,6 @@ import '../modelos/empresa_cliente.dart';
 import '../modelos/folha_precos.dart';
 import '../modelos/item_lancado.dart';
 import '../servicos/gerador_pdf.dart';
-import '../servicos/motor_precos.dart';
 import 'tela_empresa_cliente.dart';
 
 class TelaFolhaPdf extends StatefulWidget {
@@ -242,4 +241,5 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
     );
   }
 }
+
 
