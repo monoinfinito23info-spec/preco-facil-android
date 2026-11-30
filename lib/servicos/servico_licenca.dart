@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+typedef DadosLicenca = Map<String, String>;
 class ServicoLicenca {
   static const String _chaveIdInstalacao = 'pf_mono_infinito_install_id';
   static const String _chaveLicencaAtiva = 'pf_mono_infinito_license_key';
@@ -68,7 +68,7 @@ class ServicoLicenca {
     return true;
   }
 
-  static Future> obterDadosLicenca() async {
+  static Future<DadosLicenca> obterDadosLicenca() async {
     final prefs = await SharedPreferences.getInstance();
     return {
       'cliente': prefs.getString(_chaveClienteLicenciado) ?? '',
