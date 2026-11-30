@@ -48,20 +48,13 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
   }
 
   FolhaPrecos _construirFolha() {
-    final resumo = MotorPrecos.resumirItens(widget.itens);
     return FolhaPrecos(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
+      referencia: _referenciaCtrl.text.trim(),
       empresa: _empresaCtrl.text.trim(),
       nif: _nifCtrl.text.trim(),
-      referencia: _referenciaCtrl.text.trim(),
-      dataCriacao: DateTime.now().toIso8601String(),
+      criadoEm: DateTime.now(),
       itens: List<ItemLancado>.from(widget.itens),
-      totalItens: resumo.quantidadeItens,
-      totalCompra: resumo.totalCompra,
-      totalDt: resumo.totalDt,
-      totalGerais: resumo.totalGerais,
-      totalMargem: resumo.totalMargem,
-      totalPvg: resumo.totalPvg,
       elaboradoPor: _elaboradoCtrl.text.trim(),
       conferente: _conferenteCtrl.text.trim(),
       aprovadoPor: _aprovadoCtrl.text.trim(),
@@ -249,3 +242,4 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
     );
   }
 }
+
