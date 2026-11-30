@@ -31,9 +31,10 @@ jobs:
             flutter create . --platforms=android --org com.monoinfinito --project-name preco_facil_android
           fi
 
-      - name: Instalar dependencias e verificar codigo
+      - name: Instalar dependencias, gerar icone e verificar codigo
         run: |
           flutter pub get
+          dart run flutter_launcher_icons
           flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Compilar APK Release
@@ -45,4 +46,3 @@ jobs:
           name: PrecoFacil-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
-

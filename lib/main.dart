@@ -4,6 +4,8 @@ import 'modelos/empresa_cliente.dart';
 import 'modelos/folha_precos.dart';
 import 'modelos/item_lancado.dart';
 import 'servicos/armazenamento_local.dart';
+import 'servicos/servico_licenca.dart';
+import 'telas/tela_licenca.dart';
 import 'servicos/motor_precos.dart';
 import 'telas/tela_empresa_cliente.dart';
 import 'telas/tela_folha_pdf.dart';
@@ -25,7 +27,7 @@ class PrecoFacilApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFF1B4332),
         useMaterial3: true,
       ),
-      home: const HomePrecoFacil(),
+      home: const _PortaoLicenca(),
     );
   }
 }
@@ -518,5 +520,52 @@ class _HomePrecoFacilState extends State<HomePrecoFacil> {
         ),
       ),
     );
+  }
+}
+
+
+class _PortaoLicenca extends StatefulWidget {
+  const _PortaoLicenca();
+
+  @override
+  State<_PortaoLicenca> createState() => _PortaoLicencaState();
+}
+
+class _PortaoLicencaState extends State<_PortaoLicenca> {
+  bool? _licenciado;
+  String _installId = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _verificarLicenca();
+  }
+
+  Future<void> _verificarLicenca() async {
+    final id = await ServicoLicenca.obterOuCriarIdInstalacao();
+    final ok = await ServicoLicenca.estaLicenciado();
+    if (!mounted) return;
+    setState(() {
+      _installId = id;
+      _licenciado = ok;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_licenciado == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_licenciado == false) {
+      return TelaLicenca(
+        installId: _installId,
+        onLicencaAtivada: () {
+          setState(() => _licenciado = true);
+        },
+      );
+    }
+    return const HomePrecoFacil();
   }
 }

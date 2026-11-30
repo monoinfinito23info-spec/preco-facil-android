@@ -9,10 +9,23 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  shared_preferences: ^2.2.3
+  crypto: ^3.0.3
+  pdf: ^3.11.1
+  printing: ^5.13.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/preco_facil_icone.jpg"
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/emblema.jpeg
+    - assets/preco_facil_icone.jpg
