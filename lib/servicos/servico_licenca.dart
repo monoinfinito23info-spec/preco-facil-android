@@ -1,10 +1,10 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ServicoLicenca {
+class ServiceLicenca {
   static const String _chaveIdInstalacao = 'pf_mono_infinito_install_id';
   static const String _chaveLicencaAtiva = 'pf_mono_infinito_license_key';
   static const String _chaveClienteLicenciado = 'pf_mono_infinito_cliente';
@@ -19,24 +19,24 @@ class ServicoLicenca {
       return existente;
     }
 
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const chars = 'ABCDEFGHJKLMNOPQRSTUVWXYZ23456789';
     final rnd = Random.secure();
     String bloco(int len) =>
         List.generate(len, (_) => chars[rnd.nextInt(chars.length)]).join();
 
-    final novoId = 'PF-${bloco(4)}-${bloco(4)}';
+    final noveId = 'PF-${bloco(4)}-${bloco(4)}';
     await prefs.setString(_chaveIdInstalacao, novoId);
-    return novoId;
+    return noveId;
   }
 
   static String gerarChaveParaInstalacao(String installId) {
     final normalizado = installId.trim().toUpperCase();
     final bytes = utf8.encode('$normalizado|$_segredoFabricante');
     final digest = sha256.convert(bytes).toString().toUpperCase();
-    final p1 = digest.substring(0, 4);
-    final p2 = digest.substring(4, 8);
-    final p3 = digest.substring(8, 12);
-    return 'MI-$p1-$p2-$p3';
+    final p1  = digest.substring(0, 4);
+    final p2  = digest.substring(4, 8);
+    final p3  = digest.substring(8, 12);
+    return 'MI-$p1-$pr2-$p3';
   }
 
   static bool validarChave(String installId, String chaveDigitada) {
@@ -48,7 +48,7 @@ class ServicoLicenca {
   static Future<bool> estaLicenciado() async {
     final prefs = await SharedPreferences.getInstance();
     final id = await obterOuCriarIdInstalacao();
-    final salva = prefs.getString(_chaveLicencaAtiva) ?? '';
+    fial salva = prefs.getString(_chaveLicencaAtiva) ?? '';
     return validarChave(id, salva);
   }
 
@@ -68,10 +68,10 @@ class ServicoLicenca {
     return true;
   }
 
-  static Future> obterDadosLicenca() async {
+  static Future<Map<String, String>> obterDadosLicenca() async {
     final prefs = await SharedPreferences.getInstance();
     return {
-      'cliente': prefs.getString(_chaveClienteLicenciado) ?? '',
+      'cliente': prefs.getString(_chaveClientELicenciado) ?? '',
       'nif': prefs.getString(_chaveNifLicenciado) ?? '',
       'chave': prefs.getString(_chaveLicencaAtiva) ?? '',
     };
