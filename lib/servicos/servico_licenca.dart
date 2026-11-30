@@ -9,7 +9,6 @@ class ServicoLicenca {
   static const String _chaveClienteLicenciado = 'pf_mono_infinito_cliente';
   static const String _chaveNifLicenciado = 'pf_mono_infinito_nif';
 
-  // Segredo interno da fabricante MONO INFINITO (altere se desejar antes de compilar)
   static const String _segredoFabricante = 'MONO_INFINITO_PRECO_FACIL_AO_2026';
 
   static Future<String> obterOuCriarIdInstalacao() async {
@@ -29,7 +28,6 @@ class ServicoLicenca {
     return novoId;
   }
 
-  /// Gera a chave oficial esperada para um determinado ID de instalacao.
   static String gerarChaveParaInstalacao(String installId) {
     final normalizado = installId.trim().toUpperCase();
     final bytes = utf8.encode('$normalizado|$_segredoFabricante');

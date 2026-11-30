@@ -1,5 +1,4 @@
-﻿import 'dart:typed_data';
-import 'package:flutter/services.dart';
+﻿import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import '../modelos/folha_precos.dart';
@@ -133,7 +132,6 @@ class GeradorPdf {
               'COMPRA',
               'D.T',
               'GERAIS',
-              'P.C.A',
               'MARGEM',
               'VALOR',
               'P.V.G',
@@ -150,9 +148,8 @@ class GeradorPdf {
                     _fmt(item.compraAjustada),
                     _fmt(item.encargosDt),
                     _fmt(item.gerais),
-                    _fmt(item.pca),
                     _fmt(item.valorMargem),
-                    _fmt(item.valorMargem),
+                    _fmt(item.valorTotal),
                     _fmt(item.pvg),
                     _fmt(item.pvr),
                   ],
