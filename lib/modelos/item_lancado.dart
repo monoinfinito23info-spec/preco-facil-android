@@ -81,7 +81,7 @@
   }
 
   factory ItemLancado.fromMap(Map<String, dynamic> map) {
-    double _d(dynamic v, double fallback) {
+    double parseDouble(dynamic v, double fallback) {
       if (v == null) return fallback;
       if (v is num) return v.toDouble();
       final limpo = v.toString().trim().replaceAll(' ', '').replaceAll(',', '.');
@@ -92,14 +92,14 @@
       id: (map['id'] ?? '').toString(),
       numeroFactura: (map['numeroFactura'] ?? '').toString(),
       mercadoria: (map['mercadoria'] ?? '').toString(),
-      qtd: _d(map['qtd'], 0.0),
-      kgs: _d(map['kgs'], 0.0),
-      unid: _d(map['unid'], 1.0),
-      precoCompra: _d(map['precoCompra'], 0.0),
-      cambio: _d(map['cambio'], 1.0),
-      freteAdicional: _d(map['freteAdicional'], 0.0),
-      dtPct: _d(map['dtPct'], 20.0),
-      margemPct: _d(map['margemPct'], 25.0),
+      qtd: parseDouble(map['qtd'], 0.0),
+      kgs: parseDouble(map['kgs'], 0.0),
+      unid: parseDouble(map['unid'], 1.0),
+      precoCompra: parseDouble(map['precoCompra'], 0.0),
+      cambio: parseDouble(map['cambio'], 1.0),
+      freteAdicional: parseDouble(map['freteAdicional'], 0.0),
+      dtPct: parseDouble(map['dtPct'], 20.0),
+      margemPct: parseDouble(map['margemPct'], 25.0),
     );
   }
 }

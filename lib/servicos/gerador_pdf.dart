@@ -67,14 +67,14 @@ class GeradorPdf {
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
                 pw.Image(emblemaImg, width: 46, height: 46, fit: pw.BoxFit.contain),
-                pw.SizedBox(width: 12),
+                const pw.SizedBox(width: 12),
                 pw.Expanded(
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
                         'MONO INFINITO LDA',
-                        style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
+                        style: const pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                       ),
                       pw.Text(
                         'NIF: 5002755890 | mono.infinito23info@gmail.com',
@@ -93,7 +93,7 @@ class GeradorPdf {
             pw.Center(
               child: pw.Text(
                 tituloFolha,
-                style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold),
+                style: const pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold),
               ),
             ),
             pw.SizedBox(height: 6),
@@ -121,7 +121,7 @@ class GeradorPdf {
         ),
         build: (context) => [
           pw.TableHelper.fromTextArray(
-            headerStyle: pw.TextStyle(fontSize: 7.5, fontWeight: pw.FontWeight.bold),
+            headerStyle: const pw.TextStyle(fontSize: 7.5, fontWeight: pw.FontWeight.bold),
             cellStyle: const pw.TextStyle(fontSize: 7.5),
             headers: const [
               'FACTURA',

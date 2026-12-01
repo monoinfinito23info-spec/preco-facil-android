@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:printing/printing.dart';
 import '../modelos/documento_legal.dart';
 import '../servicos/servico_documentos_legais.dart';
