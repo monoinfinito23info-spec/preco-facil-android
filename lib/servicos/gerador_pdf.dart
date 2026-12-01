@@ -67,7 +67,7 @@ class GeradorPdf {
               crossAxisAlignment: pw.CrossAxisAlignment.center,
               children: [
                 pw.Image(emblemaImg, width: 46, height: 46, fit: pw.BoxFit.contain),
-                const pw.SizedBox(width: 12),
+                pw.SizedBox(width: 12),
                 pw.Expanded(
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -161,7 +161,7 @@ class GeradorPdf {
             'TOTAIS -> ITENS: ${resumo.quantidadeItens} | COMPRA: ${_fmt(resumo.totalCompra)} | '
             'D.T: ${_fmt(resumo.totalDt)} | GERAIS/PCA: ${_fmt(resumo.totalGerais)} | '
             'MARGEM: ${_fmt(resumo.totalMargem)} | P.V.G: ${_fmt(resumo.totalPvg)}',
-            style: pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold),
+            style: const pw.TextStyle(fontSize: 8.5, fontWeight: pw.FontWeight.bold),
           ),
           pw.SizedBox(height: 22),
           pw.Row(

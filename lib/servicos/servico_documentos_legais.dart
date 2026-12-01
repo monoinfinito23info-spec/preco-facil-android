@@ -110,13 +110,13 @@ class ServicoDocumentosLegais {
             'PREÇO - FÁCIL',
             style: const pw.TextStyle(fontSize: 17, fontWeight: pw.FontWeight.bold),
           ),
-          const pw.SizedBox(height: 8),
+          pw.SizedBox(height: 8),
           pw.Text(
             documento.titulo,
             style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold),
           ),
           pw.Text(documento.referencia),
-          const pw.SizedBox(height: 16),
+          pw.SizedBox(height: 16),
           pw.Container(
             padding: const pw.EdgeInsets.all(10),
             decoration: pw.BoxDecoration(border: pw.Border.all()),
@@ -125,18 +125,18 @@ class ServicoDocumentosLegais {
               style: const pw.TextStyle(fontWeight: pw.FontWeight.bold),
             ),
           ),
-          const pw.SizedBox(height: 14),
+          pw.SizedBox(height: 14),
           pw.Text(documento.descricao),
-          const pw.SizedBox(height: 10),
+          pw.SizedBox(height: 10),
           ...documento.conteudo.map(
             (paragrafo) => pw.Padding(
               padding: const pw.EdgeInsets.only(bottom: 8),
               child: pw.Text(paragrafo),
             ),
           ),
-          const pw.SizedBox(height: 12),
+          pw.SizedBox(height: 12),
           pw.Text('Fonte indicada: ${documento.fonte}'),
-          const pw.SizedBox(height: 18),
+          pw.SizedBox(height: 18),
           pw.Text(
             'Material educativo gerado offline. Não substitui consulta do diploma oficial, '
             'das alterações em vigor nem aconselhamento jurídico.',
