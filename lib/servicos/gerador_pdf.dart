@@ -218,7 +218,10 @@ class GeradorPdf {
         ),
         build: (context) => [
           pw.TableHelper.fromTextArray(
-            border: pw.TableBorder.all(color: PdfColors.grey500, width: 0.4),
+            border: const pw.TableBorder.all(
+              color: PdfColors.grey500,
+              width: 0.4,
+            ),
             headerStyle: const pw.TextStyle(
               fontSize: 5.8,
               fontWeight: pw.FontWeight.bold,
@@ -235,18 +238,18 @@ class GeradorPdf {
               1: pw.Alignment.centerLeft,
             },
             columnWidths: {
-              0: pw.FlexColumnWidth(1.3),
-              1: pw.FlexColumnWidth(2.2),
-              2: pw.FlexColumnWidth(0.55),
-              3: pw.FlexColumnWidth(0.55),
-              4: pw.FlexColumnWidth(0.55),
-              5: pw.FlexColumnWidth(1.2),
-              6: pw.FlexColumnWidth(0.85),
-              7: pw.FlexColumnWidth(1.2),
-              8: pw.FlexColumnWidth(0.8),
-              9: pw.FlexColumnWidth(1.5),
-              10: pw.FlexColumnWidth(0.7),
-              11: pw.FlexColumnWidth(0.7),
+              0: const pw.FlexColumnWidth(1.3),
+              1: const pw.FlexColumnWidth(2.2),
+              2: const pw.FlexColumnWidth(0.55),
+              3: const pw.FlexColumnWidth(0.55),
+              4: const pw.FlexColumnWidth(0.55),
+              5: const pw.FlexColumnWidth(1.2),
+              6: const pw.FlexColumnWidth(0.85),
+              7: const pw.FlexColumnWidth(1.2),
+              8: const pw.FlexColumnWidth(0.8),
+              9: const pw.FlexColumnWidth(1.5),
+              10: const pw.FlexColumnWidth(0.7),
+              11: const pw.FlexColumnWidth(0.7),
             },
             headers: const [
               'NUMERO DE FACTURA',
