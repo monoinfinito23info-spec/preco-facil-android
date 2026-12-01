@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:printing/printing.dart';
 import '../modelos/empresa_cliente.dart';
 import '../modelos/folha_precos.dart';
 import '../modelos/item_lancado.dart';
@@ -9,12 +10,14 @@ class TelaFolhaPdf extends StatefulWidget {
   final List<ItemLancado> itens;
   final List<EmpresaCliente> catalogoEmpresas;
   final EmpresaCliente? empresaInicial;
+  final ValueChanged<EmpresaCliente>? onRemoverEmpresa;
 
   const TelaFolhaPdf({
     super.key,
     required this.itens,
     this.catalogoEmpresas = const [],
     this.empresaInicial,
+    this.onRemoverEmpresa,
   });
 
   @override
@@ -30,6 +33,7 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
   late final TextEditingController _aprovadoCtrl;
 
   late List<EmpresaCliente> _catalogo;
+  bool _aGerarPdf = false;
 
   @override
   void initState() {
@@ -72,6 +76,12 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
         builder: (_) => TelaEmpresaCliente(
           catalogo: _catalogo,
           selecionada: atual,
+          onRemoverEmpresa: (empresa) {
+            setState(() {
+              _catalogo.removeWhere((item) => item.id == empresa.id);
+            });
+            widget.onRemoverEmpresa?.call(empresa);
+          },
         ),
       ),
     );
@@ -94,6 +104,27 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
     Navigator.of(context).pop(folha);
   }
 
+  Future<void> _descarregarPdf() async {
+    if (_aGerarPdf || widget.itens.isEmpty) return;
+    setState(() => _aGerarPdf = true);
+    try {
+      final folha = _construirFolha();
+      final bytes = await GeradorPdf.gerarPdfBytes(folha);
+      await Printing.sharePdf(
+        bytes: bytes,
+        filename: GeradorPdf.sugerirNomeArquivo(folha),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Não foi possível gerar/partilhar o PDF: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _aGerarPdf = false);
+    }
+  }
+
   @override
   void dispose() {
     _empresaCtrl.dispose();
@@ -113,7 +144,7 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Folha de Cálculo de Preços'),
+        title: const Text('PREÇO - FÁCIL | Folha'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(14),
@@ -227,6 +258,21 @@ class _TelaFolhaPdfState extends State<TelaFolhaPdf> {
               ),
             ),
             const SizedBox(height: 14),
+            SizedBox(
+              height: 48,
+              child: OutlinedButton.icon(
+                onPressed: _aGerarPdf ? null : _descarregarPdf,
+                icon: _aGerarPdf
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.download_outlined),
+                label: Text(_aGerarPdf ? 'A gerar PDF...' : 'Descarregar / Partilhar PDF'),
+              ),
+            ),
+            const SizedBox(height: 8),
             SizedBox(
               height: 48,
               child: FilledButton.icon(

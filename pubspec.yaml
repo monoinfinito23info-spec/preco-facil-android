@@ -1,5 +1,5 @@
 ﻿name: preco_facil_android
-description: Preco Facil - Folha de Calculo de Precos (MONO INFINITO).
+description: PREÇO - FÁCIL - Folha de Cálculo de Preços.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.2.3
+  path_provider: ^2.1.5
   crypto: ^3.0.3
   pdf: ^3.11.1
   printing: ^5.13.3

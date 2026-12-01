@@ -4,11 +4,13 @@ import '../modelos/empresa_cliente.dart';
 class TelaEmpresaCliente extends StatefulWidget {
   final List<EmpresaCliente> catalogo;
   final EmpresaCliente? selecionada;
+  final ValueChanged<EmpresaCliente>? onRemoverEmpresa;
 
   const TelaEmpresaCliente({
     super.key,
     this.catalogo = const [],
     this.selecionada,
+    this.onRemoverEmpresa,
   });
 
   @override
@@ -52,6 +54,35 @@ class _TelaEmpresaClienteState extends State<TelaEmpresaCliente> {
     Navigator.of(context).pop(nova);
   }
 
+  Future<void> _removerEmpresa(EmpresaCliente empresa) async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Remover do catálogo?'),
+        content: Text(
+          'A empresa "${empresa.nome}" será removida do catálogo. '
+          'As folhas já geradas permanecem no histórico como registos autónomos.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Remover'),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+
+    setState(() {
+      _lista.removeWhere((item) => item.id == empresa.id);
+    });
+    widget.onRemoverEmpresa?.call(empresa);
+  }
+
   @override
   void dispose() {
     _nomeCtrl.dispose();
@@ -65,7 +96,7 @@ class _TelaEmpresaClienteState extends State<TelaEmpresaCliente> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Empresa / NIF & Catálogo'),
+        title: const Text('PREÇO - FÁCIL | Catálogo'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(14),
@@ -143,6 +174,11 @@ class _TelaEmpresaClienteState extends State<TelaEmpresaCliente> {
                       title: Text(emp.nome, style: const TextStyle(fontWeight: FontWeight.bold)),
                       subtitle: Text('NIF: ${emp.nif.isEmpty ? "-" : emp.nif}'),
                       onTap: () => Navigator.of(context).pop(emp),
+                      trailing: IconButton(
+                        tooltip: 'Remover do catálogo',
+                        onPressed: () => _removerEmpresa(emp),
+                        icon: const Icon(Icons.delete_outline),
+                      ),
                     ),
                   );
                 },

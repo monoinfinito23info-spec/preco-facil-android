@@ -97,7 +97,7 @@ class _TelaCalcularState extends State<TelaCalcular> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Preço Fácil — Planilha'),
+        title: const Text('PREÇO - FÁCIL'),
         actions: [
           IconButton(
             tooltip: 'Histórico',

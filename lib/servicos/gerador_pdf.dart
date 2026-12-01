@@ -6,9 +6,8 @@ import '../modelos/item_lancado.dart';
 import 'motor_precos.dart';
 
 class GeradorPdf {
-  static const String cabecalhoOficial =
-      'REPUBLICA DE ANGOLA | GOVERNO PROVINCIAL DA LUNDA-NORTE | GABINETE PROVINCIAL PARA O DESENVOLVIMENTO ECONOMICO INTEGRADO';
-  static const String tituloFolha = 'FOLHA DE CALCULO DE PRECOS';
+  static const String cabecalhoOficial = 'MONO INFINITO LDA | NIF 5002755890';
+  static const String tituloFolha = 'PREÇO - FÁCIL | FOLHA DE CÁLCULO DE PREÇOS';
 
   static String _fmt(double v) => v.toStringAsFixed(2);
 
@@ -17,6 +16,7 @@ class GeradorPdf {
     final b = StringBuffer();
 
     b.writeln(cabecalhoOficial);
+    b.writeln('mono.infinito23info@gmail.com | 939184491 / 939184496');
     b.writeln(tituloFolha);
     b.writeln('------------------------------------------------------------');
     b.writeln('EMPRESA: ${folha.empresa.isEmpty ? "-" : folha.empresa}');
@@ -73,15 +73,15 @@ class GeradorPdf {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        'REPUBLICA DE ANGOLA',
+                        'MONO INFINITO LDA',
                         style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                       ),
                       pw.Text(
-                        'GOVERNO PROVINCIAL DA LUNDA-NORTE',
-                        style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
+                        'NIF: 5002755890 | mono.infinito23info@gmail.com',
+                        style: const pw.TextStyle(fontSize: 8.5),
                       ),
                       pw.Text(
-                        'GABINETE PROVINCIAL PARA O DESENVOLVIMENTO ECONOMICO INTEGRADO',
+                        'Tel: 939184491 / 939184496',
                         style: const pw.TextStyle(fontSize: 8.5),
                       ),
                     ],

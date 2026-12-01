@@ -32,11 +32,18 @@ class _TelaLicencaState extends State<TelaLicenca> {
   }
 
   Future<void> _copiarId() async {
-    await Clipboard.setData(ClipboardData(text: widget.installId));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('ID de instalação copiado.')),
-    );
+    try {
+      await Clipboard.setData(ClipboardData(text: widget.installId));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('ID de instalação copiado.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Não foi possível copiar o ID: $error')),
+      );
+    }
   }
 
   Future<void> _validarEAtivar() async {
@@ -45,21 +52,29 @@ class _TelaLicencaState extends State<TelaLicenca> {
       _ativando = true;
     });
 
-    final ok = await ServicoLicenca.ativarLicenca(
-      installId: widget.installId,
-      chave: _chaveCtrl.text,
-      cliente: _clienteCtrl.text,
-      nif: _nifCtrl.text,
-    );
+    try {
+      final ok = await ServicoLicenca.ativarLicenca(
+        installId: widget.installId,
+        chave: _chaveCtrl.text,
+        cliente: _clienteCtrl.text,
+        nif: _nifCtrl.text,
+      );
 
-    if (!mounted) return;
-    setState(() => _ativando = false);
+      if (!mounted) return;
+      setState(() => _ativando = false);
 
-    if (ok) {
-      widget.onLicencaAtivada();
-    } else {
+      if (ok) {
+        widget.onLicencaAtivada();
+      } else {
+        setState(() {
+          _erro = 'Chave inválida para este dispositivo. Solicite a chave à MONO INFINITO.';
+        });
+      }
+    } catch (error) {
+      if (!mounted) return;
       setState(() {
-        _erro = 'Chave inválida para este dispositivo. Solicite a chave à MONO INFINITO.';
+        _ativando = false;
+        _erro = 'Não foi possível ativar a licença: $error';
       });
     }
   }
@@ -67,11 +82,11 @@ class _TelaLicencaState extends State<TelaLicenca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FB),
+      backgroundColor: const Color(0xFFF2F6F8),
       appBar: AppBar(
-        title: const Text('Ativação de Licença — PREÇO FÁCIL'),
-        backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF152238),
+        title: const Text('Licença — PREÇO - FÁCIL'),
+        backgroundColor: const Color(0xFFF2F6F8),
+        foregroundColor: const Color(0xFF18343A),
         elevation: 0.5,
       ),
       body: SingleChildScrollView(
@@ -224,7 +239,7 @@ class _TelaLicencaState extends State<TelaLicenca> {
                           child: ElevatedButton(
                             onPressed: _ativando ? null : _validarEAtivar,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF1E4E79),
+                              backgroundColor: const Color(0xFF286D73),
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -242,7 +257,10 @@ class _TelaLicencaState extends State<TelaLicenca> {
                 ),
                 const SizedBox(height: 18),
                 const Text(
-                  'Sistema desenvolvido e licenciado por MONO INFINITO',
+                  'Sistema desenvolvido e licenciado por MONO INFINITO LDA\n'
+                  'NIF: 5002755890\n'
+                  'Email: mono.infinito23info@gmail.com\n'
+                  'Tel: 939184491 / 939184496',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
