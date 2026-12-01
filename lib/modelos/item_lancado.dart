@@ -22,7 +22,7 @@
     this.cambio = 1.0,
     this.freteAdicional = 0.0,
     this.dtPct = 20.0,
-    this.margemPct = 25.0,
+    this.margemPct = 20.0,
   });
 
   double get compraAjustada {
@@ -99,7 +99,7 @@
       cambio: parseDouble(map['cambio'], 1.0),
       freteAdicional: parseDouble(map['freteAdicional'], 0.0),
       dtPct: parseDouble(map['dtPct'], 20.0),
-      margemPct: parseDouble(map['margemPct'], 25.0),
+      margemPct: parseDouble(map['margemPct'], 20.0),
     );
   }
 }

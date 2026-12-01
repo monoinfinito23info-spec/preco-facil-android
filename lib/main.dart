@@ -85,7 +85,7 @@ class _HomePrecoFacilState extends State<HomePrecoFacil> {
   final _kgsCtrl = TextEditingController(text: '0');
   final _cambioCtrl = TextEditingController(text: '1.0');
   final _freteCtrl = TextEditingController(text: '0');
-  final _margemCtrl = TextEditingController(text: '25');
+  final _margemCtrl = TextEditingController(text: '20');
 
   bool _mostrarAjustes = false;
   bool _adicaoEmCurso = false;

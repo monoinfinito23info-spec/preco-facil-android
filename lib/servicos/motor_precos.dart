@@ -40,7 +40,7 @@ class ResumoFolhaCalculo {
 
 class MotorPrecos {
   static const double encargoFixoPct = 20.0;
-  static const double margemPadraoPct = 25.0;
+  static const double margemPadraoPct = 20.0;
 
   static ItemLancado criarItemLancado({
     required String id,
