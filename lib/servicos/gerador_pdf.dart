@@ -218,7 +218,7 @@ class GeradorPdf {
         ),
         build: (context) => [
           pw.TableHelper.fromTextArray(
-            border: const pw.TableBorder.all(
+            border: pw.TableBorder.all(
               color: PdfColors.grey500,
               width: 0.4,
             ),
@@ -228,7 +228,9 @@ class GeradorPdf {
               color: PdfColors.white,
             ),
             cellStyle: const pw.TextStyle(fontSize: 6.5),
-            headerDecoration: pw.BoxDecoration(color: PdfColors.blueGrey800),
+            headerDecoration: const pw.BoxDecoration(
+              color: PdfColors.blueGrey800,
+            ),
             headerPadding: const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 4),
             cellPadding: const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 3),
             headerAlignment: pw.Alignment.center,
