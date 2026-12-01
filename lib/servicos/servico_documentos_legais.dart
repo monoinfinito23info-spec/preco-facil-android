@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart';
 import 'package:pdf/widgets.dart' as pw;
 import '../modelos/documento_legal.dart';
